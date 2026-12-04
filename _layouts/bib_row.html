@@ -70,18 +70,22 @@
     {%- endif %}
     <div class="pub-links">
       {%- if entry.arxiv %}<a href="https://arxiv.org/abs/{{ entry.arxiv }}">[arXiv]</a>{% endif %}
+      {%- if entry.arxiv_soon %}<span class="pub-soon">[arXiv (soon)]</span>{% endif %}
       {%- if entry.pdf %}{% if entry.pdf contains '://' %}<a href="{{ entry.pdf }}">[PDF]</a>{% else %}<a href="{{ entry.pdf | prepend: '/assets/pdf/' | relative_url }}">[PDF]</a>{% endif %}{% endif %}
       {%- if entry.html %}<a href="{{ entry.html }}">[HTML]</a>{% endif %}
       {%- if entry.code %}<a href="{{ entry.code }}">[Code]</a>{% endif %}
       {%- if entry.website %}<a href="{{ entry.website }}">[Website]</a>{% endif %}
+      {%- if entry.hf %}<a href="{{ entry.hf }}">[HF]</a>{% endif %}
       {%- if entry.blog %}<a href="{{ entry.blog }}">[Blog]</a>{% endif %}
       {%- if entry.slides %}{% if entry.slides contains '://' %}<a href="{{ entry.slides }}">[Slides]</a>{% else %}<a href="{{ entry.slides | prepend: '/assets/pdf/' | relative_url }}">[Slides]</a>{% endif %}{% endif %}
       {%- if entry.poster %}{% if entry.poster contains '://' %}<a href="{{ entry.poster }}">[Poster]</a>{% else %}<a href="{{ entry.poster | prepend: '/assets/pdf/' | relative_url }}">[Poster]</a>{% endif %}{% endif %}
     </div>
   </div>
-  {%- if entry.preview_figure or entry.preview %}
+  {%- if entry.preview_figure or entry.preview or entry.preview_embed %}
   <div class="pub-thumb">
-    {%- if entry.preview_figure %}
+    {%- if entry.preview_embed %}
+    {% include pub_embed.html name=entry.preview_embed alt=entry.title %}
+    {%- elsif entry.preview_figure %}
     {% include pub_figure.html scene=entry.preview_figure style=entry.preview_figure_style alt=entry.title %}
     {%- elsif entry.preview contains '://' %}
     <img src="{{ entry.preview }}" alt="{{ entry.title | strip_html }} preview" loading="lazy">

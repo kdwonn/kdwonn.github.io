@@ -10,8 +10,10 @@
         {%- endif -%}
       {%- endfor -%}
       <div class="row{% if is_lead %} pub-lead{% endif %}">
-        <div class="col-sm-3 {% if entry.preview or entry.preview_figure %}preview{% else %}abbr{% endif %}">
-        {%- if entry.preview_figure -%}
+        <div class="col-sm-3 {% if entry.preview or entry.preview_figure or entry.preview_embed %}preview{% else %}abbr{% endif %}">
+        {%- if entry.preview_embed -%}
+          {% include pub_embed.html name=entry.preview_embed alt=entry.title %}
+        {%- elsif entry.preview_figure -%}
           {% include pub_figure.html scene=entry.preview_figure style=entry.preview_figure_style alt=entry.title %}
         {%- elsif entry.preview -%}
           {% if entry.preview contains '://' -%}
@@ -161,6 +163,9 @@
           {%- if entry.arxiv %}
             <a href="http://arxiv.org/abs/{{ entry.arxiv }}" class="btn btn-sm z-depth-0" role="button">arXiv</a>
           {%- endif %}
+          {%- if entry.arxiv_soon %}
+            <span class="btn btn-sm z-depth-0 disabled" aria-disabled="true">arXiv (soon)</span>
+          {%- endif %}
           {%- if entry.bibtex_show %}
             <a class="bibtex btn btn-sm z-depth-0" role="button">Bib</a>
           {%- endif %}
@@ -203,6 +208,9 @@
           {%- endif %}
           {%- if entry.website %}
             <a href="{{ entry.website }}" class="btn btn-sm z-depth-0" role="button">Website</a>
+          {%- endif %}
+          {%- if entry.hf %}
+            <a href="{{ entry.hf }}" class="btn btn-sm z-depth-0" role="button">HF</a>
           {%- endif %}
           </div>
           {% if site.badges %}

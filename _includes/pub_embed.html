@@ -1,0 +1,12 @@
+{%- comment -%}
+  Animated publication preview that is not drawn by assets/js/pub-fig.js. Param: name (bib field `preview_embed`).
+  dpc: the predictive-coding panel of the DPC project page (/dpc/).
+{%- endcomment -%}
+{%- if include.name == 'dpc' -%}
+<div class="pub-figure pub-embed-dpc">
+  <div><canvas data-pcplay data-w="686" data-h="338" role="img" aria-label="{{ include.alt | strip_html | escape }}: the encoder writes a context in blue characters, and the next frame is denoised from black and grey noise"></canvas></div>
+  <img data-pcplay-sheet src="{{ '/dpc/assets/pc/play_sheet.jpg' | relative_url }}" alt="">
+</div>
+<script defer src="{{ '/dpc/assets/pc/data_play.js' | relative_url }}"></script>
+<script defer src="{{ '/dpc/js/pcplay.js' | relative_url }}"></script>
+{%- endif -%}
